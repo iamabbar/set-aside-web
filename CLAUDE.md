@@ -19,7 +19,7 @@ Set Aside is a calm personal budgeting website. It answers one question every ti
 - Imports go one way only: pages → feature components → hooks → `api/` → `client.ts`, with `components/` and `lib/` at the bottom. No deep imports between features.
 - No `any`, no `!` on API data, no `enum`, no `console.*`, no `dangerouslySetInnerHTML`. Money is in integer cents through `lib/money.ts`.
 - The token lives only behind `lib/auth.ts`. Logout or a 401 clears the token and the whole query cache.
-- Small pull requests (≈ 400 lines) using `.github/pull_request_template.md`, green CI, squash merge.
+- Small pull requests (≈ 400 lines) using `.github/pull_request_template.md`, green CI, squash merge. Descriptions are clear, simple, short and clean: what changed and why in 1–3 sentences, screenshots for UI, notes only if needed.
 
 If the canvas and the API disagree, the API wins. Never change the backend from this repo. Adapt the website to it and say so in the pull request.
 
