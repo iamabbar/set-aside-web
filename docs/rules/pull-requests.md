@@ -15,7 +15,12 @@
 ## Pull requests
 
 - **Small.** Aim for under ~400 changed lines (generated files excluded). Split bigger work into stacked pull requests.
-- **Title** follows the commit format. **The description uses the template** (`.github/pull_request_template.md`): what and why, screenshots on phone and desktop for any UI, how it was tested, and Backend follow-ups if any.
+- **Title** follows the commit format and says the change in plain words: `feat: pay a bill from its detail page`.
+- **The description is clear, simple, short and clean.** It uses the template (`.github/pull_request_template.md`):
+  - **What:** 1–3 short sentences, saying what the person will see or what changed, and why.
+  - **Screenshots:** phone and desktop, for any UI change.
+  - **Notes:** only if needed (a choice the reviewer should know about, a difference from the canvas, a backend follow-up). Bullets, one line each.
+  - No file-by-file lists, no restating the diff, no filler ("This PR…", "As discussed…"), no emoji. If it takes more than a screen to read, the pull request is too big.
 - **Checks that must be green before review:** typecheck, lint, unit and component tests, build, e2e + axe, and `npm audit`.
 - **Draft** until it is ready, then **Ready for review**.
 - Merge with **squash**, using the pull request title as the commit.
