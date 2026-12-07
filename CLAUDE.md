@@ -10,6 +10,16 @@ Set Aside is a calm personal budgeting website. It answers one question every ti
 | Tokens, components, brand guide | Design system: https://claude.ai/artifact/2SgzU1XknQQfG6q9N1fyiN (`README.md`, `tokens.json`, `components/index.d.ts`, `components/bundle.css`) |
 | API | Backend repo `iamabbar/set-aside` (NestJS + Prisma). Swagger JSON at `/docs-json` when it runs. |
 | Build order and done criteria | `docs/setup-plan.md` |
+| Architecture (layers, data, errors) | `docs/rules/architecture.md` |
+| Clean code (TypeScript, functions, money, tests) | `docs/rules/clean-code.md` |
+| Security (token, data, dependencies) | `docs/rules/security.md` |
+| Branches, commits, pull requests, review | `docs/rules/pull-requests.md` |
+
+**Read all four rule files before writing code.** The must-follows:
+- Imports go one way only: pages → feature components → hooks → `api/` → `client.ts`, with `components/` and `lib/` at the bottom. No deep imports between features.
+- No `any`, no `!` on API data, no `enum`, no `console.*`, no `dangerouslySetInnerHTML`. Money is in integer cents through `lib/money.ts`.
+- The token lives only behind `lib/auth.ts`. Logout or a 401 clears the token and the whole query cache.
+- Small pull requests (≈ 400 lines) using `.github/pull_request_template.md`, green CI, squash merge.
 
 If the canvas and the API disagree, the API wins. Never change the backend from this repo. Adapt the website to it and say so in the pull request.
 
