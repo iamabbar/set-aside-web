@@ -15,14 +15,14 @@ Each step is one branch and one pull request. A step is done when everything und
 
 ## 1. Tokens and base styles — `feat/tokens`
 
-- `src/styles/tokens.css` generated from the design system's `tokens.json` (colours, spacing, radius, shadows, sizes, font families) by a small script, plus `base.css` (body, focus outline, reduced motion).
+- `src/styles/tokens.css` generated from `docs/design/system/tokens.json` (colours, spacing, radius, shadows, sizes, font families) by a small script, plus `base.css` (body, focus outline, reduced motion).
 - Inter and Space Grotesk loaded from Google Fonts.
 
 **Done when:** no raw colours or sizes exist outside `tokens.css`; a test checks that the script output matches `tokens.json`.
 
 ## 2. Components — `feat/components`
 
-Build all 30 design-system components in `src/components`, with the same names, props and classes. Interactive ones wrap React Aria Components:
+Build all 30 design-system components in `src/components`, with the same names, props and classes as `docs/design/system/` (`index.d.ts`, `bundle.css`, `components/*.md`). Interactive ones wrap React Aria Components:
 
 - **Actions:** Button, IconButton
 - **Inputs:** TextField, AmountField (NumberField, currency), TextArea, Segmented (ToggleButtonGroup), ChoiceChips, PaydayPicker (RadioGroup), FilterChip, plus DateField/DatePicker

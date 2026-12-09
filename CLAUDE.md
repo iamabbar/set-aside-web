@@ -6,8 +6,9 @@ Set Aside is a calm personal budgeting website. It answers one question every ti
 
 | What | Where |
 |---|---|
-| Screens, states and rules per page | Design canvas: https://claude.ai/artifact/NjFqrEgG8cXE95DAFz887j. Each tab has a yellow "rules" note. Follow it. |
-| Tokens, components, brand guide | Design system: https://claude.ai/artifact/2SgzU1XknQQfG6q9N1fyiN (`README.md`, `tokens.json`, `components/index.d.ts`, `components/bundle.css`) |
+| Rules and states per page | `docs/design/pages/*.md`: one file per screen area, with its rules and every frame drawn for it |
+| Tokens, components, brand guide | `docs/design/system/`: `README.md`, `tokens.json`, `index.d.ts` (props), `bundle.css` (classes), `components/<Name>.md` |
+| Visual layouts | Design canvas https://claude.ai/artifact/NjFqrEgG8cXE95DAFz887j and design system https://claude.ai/artifact/2SgzU1XknQQfG6q9N1fyiN (private claude.ai links; ask the owner for screenshots when a layout matters) |
 | API | Backend repo `iamabbar/set-aside` (NestJS + Prisma). Swagger JSON at `/docs-json` when it runs. |
 | Build order and done criteria | `docs/setup-plan.md` |
 | Architecture (layers, data, errors) | `docs/rules/architecture.md` |
@@ -21,7 +22,7 @@ Set Aside is a calm personal budgeting website. It answers one question every ti
 - The token lives only behind `lib/auth.ts`. Logout or a 401 clears the token and the whole query cache.
 - Small pull requests (≈ 400 lines) using `.github/pull_request_template.md`, green CI, squash merge. Descriptions are clear, simple, short and clean: what changed and why in 1–3 sentences, screenshots for UI, notes only if needed.
 
-If the canvas and the API disagree, the API wins. Never change the backend from this repo. Adapt the website to it and say so in the pull request.
+If the design and the API disagree, the API wins. Never change the backend from this repo. Adapt the website to it and say so in the pull request.
 
 ## Stack
 
@@ -57,7 +58,7 @@ Before every pull request: `npm run typecheck && npm run lint && npm test && npm
 ```
 src/
   main.tsx, App.tsx, router.tsx
-  styles/          tokens.css (generated from the design system's tokens.json), base.css
+  styles/          tokens.css (generated from docs/design/system/tokens.json), base.css
   components/      design-system components, one folder each: Button/Button.tsx, Button.css, Button.test.tsx
   features/        one folder per area: auth, home, activity, transactions, bills, debts, income, settings
                    each has pages/, components/, hooks (useX queries/mutations), schemas.ts, *.test.tsx
@@ -65,12 +66,12 @@ src/
   lib/             money.ts, dates.ts, format.ts, auth.ts (token storage)
   test/            setup.ts, msw handlers, fixtures
 e2e/               Playwright specs
-docs/              setup-plan.md and decisions
+docs/              setup-plan.md, rules/, design/ (system + pages), decisions/
 ```
 
 ## Design rules
 
-- Build screens only from `src/components`. They are the design-system components with the **same names, props and class names** (`components/index.d.ts`, `components/bundle.css`). If a screen needs something new, add it to `src/components` first.
+- Build screens only from `src/components`. They are the design-system components with the **same names, props and class names** (`docs/design/system/index.d.ts`, `docs/design/system/bundle.css`). If a screen needs something new, add it to `src/components` first.
 - Only tokens: `var(--teal)`, `var(--space-4)`, `var(--radius-l)`… Never raw hex values, pixel sizes outside tokens, or new colours.
 - `teal` = the brand and the main action (one primary button per view). `amber` = money actions and progress (Pay, Cover, Record payment, the payday bar). Red (`danger`) only for errors, late and money owed.
 - Status always has a word or sign with its colour (Covered, On track, Short, Paid, Late, +$ / −$).
