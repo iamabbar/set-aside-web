@@ -1,0 +1,7 @@
+dist
+docs
+CLAUDE.md
+src/api/schema.d.ts
+coverage
+playwright-report
+test-results
