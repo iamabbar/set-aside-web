@@ -2,6 +2,7 @@ dist
 docs
 CLAUDE.md
 src/api/schema.d.ts
+src/styles/tokens.css
 coverage
 playwright-report
 test-results
