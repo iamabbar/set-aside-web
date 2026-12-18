@@ -49,6 +49,7 @@ npm run format       # prettier --write
 npm test             # vitest run (unit + component)
 npm run test:e2e     # playwright (phone 390×844 and desktop 1440×900)
 npm run api:types    # regenerate src/api/schema.d.ts from http://localhost:3000/docs-json
+npm run tokens       # regenerate src/styles/tokens.css from docs/design/system/tokens.json
 ```
 
 Before every pull request: `npm run typecheck && npm run lint && npm test && npm run build`.
