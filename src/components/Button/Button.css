@@ -1,0 +1,96 @@
+.sa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-l);
+  font: 700 16px/1 var(--font-sans);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0 18px;
+}
+
+.sa-btn--lg {
+  height: var(--control-l);
+}
+
+.sa-btn--md {
+  height: var(--control-m);
+  border-radius: var(--radius-m);
+  font-size: 15px;
+}
+
+.sa-btn--sm {
+  height: var(--control-s);
+  border-radius: var(--radius-m);
+  font-size: 14px;
+  padding: 0 14px;
+}
+
+.sa-btn--block {
+  width: 100%;
+}
+
+.sa-btn--primary {
+  background: var(--teal);
+  color: var(--on-teal);
+}
+
+.sa-btn--accent {
+  background: var(--amber);
+  color: var(--on-amber);
+}
+
+.sa-btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--edge);
+}
+
+.sa-btn--text {
+  background: transparent;
+  color: var(--ink-2);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.sa-btn--danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.sa-btn--danger-solid {
+  background: var(--danger);
+  color: var(--on-danger);
+}
+
+.sa-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.sa-spin {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  opacity: 0.8;
+  display: inline-block;
+  animation: sa-spin 0.8s linear infinite;
+}
+
+@keyframes sa-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sa-spin {
+    animation: none;
+  }
+}

@@ -1,0 +1,27 @@
+.sa-ib {
+  width: var(--control-m);
+  height: var(--control-m);
+  border-radius: var(--radius-m);
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+  text-decoration: none;
+}
+
+.sa-ib:hover {
+  background: var(--surface-raised);
+}
+
+.sa-ib--outlined {
+  border: 1px solid var(--edge);
+}
+
+.sa-ib:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
