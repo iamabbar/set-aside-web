@@ -4,7 +4,6 @@ import { IconButton } from '../components/IconButton/IconButton';
 import { Logo } from '../components/Logo/Logo';
 import './ComponentsPage.css';
 
-/** Dev-only preview of every design-system component, matching docs/design/system. Not part of the production build. */
 export function ComponentsPage(): React.ReactElement {
   return (
     <div className="dev-page">
@@ -32,20 +31,44 @@ export function ComponentsPage(): React.ReactElement {
       <section className="dev-section">
         <h2>Button</h2>
         <div className="dev-row">
-          <Button variant="primary">Save expense</Button>
-          <Button variant="accent">Pay $900.00 now</Button>
-          <Button variant="ghost">Create an account</Button>
-          <Button variant="text">Skip for now</Button>
-          <Button variant="danger">Delete category</Button>
-          <Button variant="danger-solid">Delete</Button>
+          <div className="dev-button-cell">
+            <Button variant="primary">Save expense</Button>
+          </div>
+          <div className="dev-button-cell">
+            <Button variant="accent">Pay $900.00 now</Button>
+          </div>
+          <div className="dev-button-cell">
+            <Button variant="ghost">Create an account</Button>
+          </div>
+          <div className="dev-button-cell">
+            <Button variant="text">Skip for now</Button>
+          </div>
+          <div className="dev-button-cell">
+            <Button variant="danger">Delete category</Button>
+          </div>
+          <div className="dev-button-cell">
+            <Button variant="danger-solid">Delete</Button>
+          </div>
         </div>
         <div className="dev-row">
-          <Button size="md">Medium</Button>
-          <Button size="sm">Small</Button>
-          <Button icon="plus">Add category</Button>
-          <Button loading>Saving…</Button>
-          <Button disabled>Disabled</Button>
-          <Button href="/dev/components">Link button</Button>
+          <div className="dev-button-cell">
+            <Button size="md">Medium</Button>
+          </div>
+          <div className="dev-button-cell">
+            <Button size="sm">Small</Button>
+          </div>
+          <div className="dev-button-cell">
+            <Button icon="plus">Add category</Button>
+          </div>
+          <div className="dev-button-cell">
+            <Button loading>Saving…</Button>
+          </div>
+          <div className="dev-button-cell">
+            <Button disabled>Disabled</Button>
+          </div>
+          <div className="dev-button-cell">
+            <Button href="/dev/components">Link button</Button>
+          </div>
         </div>
       </section>
 

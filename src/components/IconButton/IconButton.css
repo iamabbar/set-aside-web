@@ -1,4 +1,4 @@
-.sa-ib {
+.icon-button {
   width: var(--control-m);
   height: var(--control-m);
   border-radius: var(--radius-m);
@@ -13,15 +13,19 @@
   text-decoration: none;
 }
 
-.sa-ib:hover {
+.icon-button:hover {
   background: var(--surface-raised);
 }
 
-.sa-ib--outlined {
+.icon-button[data-pressed] {
+  background: var(--surface-high);
+}
+
+.icon-button--outlined {
   border: 1px solid var(--edge);
 }
 
-.sa-ib:disabled {
+.icon-button:disabled {
   opacity: 0.6;
   cursor: default;
 }

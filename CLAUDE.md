@@ -72,7 +72,7 @@ docs/              setup-plan.md, rules/, design/ (system + pages), decisions/
 
 ## Design rules
 
-- Build screens only from `src/components`. They are the design-system components with the **same names, props and class names** (`docs/design/system/index.d.ts`, `docs/design/system/bundle.css`). If a screen needs something new, add it to `src/components` first.
+- Build screens only from `src/components`. They are the design-system components with the **same names and props** as `docs/design/system/index.d.ts`. Class names are ours to choose — they don't need to match `docs/design/system/bundle.css`'s `sa-` prefixed classes, but stay consistent across our own components (e.g. `btn`, `btn--primary`). If a screen needs something new, add it to `src/components` first.
 - Only tokens: `var(--teal)`, `var(--space-4)`, `var(--radius-l)`… Never raw hex values, pixel sizes outside tokens, or new colours.
 - `teal` = the brand and the main action (one primary button per view). `amber` = money actions and progress (Pay, Cover, Record payment, the payday bar). Red (`danger`) only for errors, late and money owed.
 - Status always has a word or sign with its colour (Covered, On track, Short, Paid, Late, +$ / −$).

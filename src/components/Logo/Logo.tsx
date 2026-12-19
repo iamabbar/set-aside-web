@@ -5,16 +5,11 @@ export interface LogoProps {
   small?: boolean;
 }
 
-/**
- * `small` applies `sa-logo--sm` to match the design system's class name, but
- * docs/design/system/bundle.css never defines that class — there is no
- * small-size styling to match yet. Flagged as a design follow-up.
- */
 export function Logo({
   mark = false,
   small = false,
 }: LogoProps): React.ReactElement {
-  const classes = ['sa-logo', small ? 'sa-logo--sm' : null]
+  const classes = ['logo', small ? 'logo--sm' : null]
     .filter((value): value is string => Boolean(value))
     .join(' ');
 

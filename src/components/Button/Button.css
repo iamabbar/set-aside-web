@@ -1,4 +1,4 @@
-.sa-btn {
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -10,69 +10,96 @@
   text-decoration: none;
   white-space: nowrap;
   padding: 0 18px;
+  transition:
+    background-color 0.15s,
+    opacity 0.15s;
 }
 
-.sa-btn--lg {
+.btn--lg {
   height: var(--control-l);
 }
 
-.sa-btn--md {
+.btn--md {
   height: var(--control-m);
   border-radius: var(--radius-m);
   font-size: 15px;
 }
 
-.sa-btn--sm {
+.btn--sm {
   height: var(--control-s);
   border-radius: var(--radius-m);
   font-size: 14px;
   padding: 0 14px;
 }
 
-.sa-btn--block {
+.btn--block {
   width: 100%;
 }
 
-.sa-btn--primary {
+.btn--primary {
   background: var(--teal);
   color: var(--on-teal);
 }
 
-.sa-btn--accent {
+.btn--accent {
   background: var(--amber);
   color: var(--on-amber);
 }
 
-.sa-btn--ghost {
+.btn--ghost {
   background: transparent;
   color: var(--ink);
   border-color: var(--edge);
 }
 
-.sa-btn--text {
+.btn--text {
   background: transparent;
   color: var(--ink-2);
   font-weight: 600;
   font-size: 14px;
 }
 
-.sa-btn--danger {
+.btn--danger {
   background: transparent;
   color: var(--danger);
   border-color: var(--danger);
 }
 
-.sa-btn--danger-solid {
+.btn--danger-solid {
   background: var(--danger);
   color: var(--on-danger);
 }
 
-.sa-btn:disabled {
+.btn--ghost:not(:disabled):not([data-pending]):hover,
+.btn--text:not(:disabled):not([data-pending]):hover,
+.btn--danger:not(:disabled):not([data-pending]):hover {
+  background: var(--surface-raised);
+}
+
+.btn--primary:not(:disabled):not([data-pending]):hover,
+.btn--accent:not(:disabled):not([data-pending]):hover,
+.btn--danger-solid:not(:disabled):not([data-pending]):hover {
+  opacity: 0.9;
+}
+
+.btn--ghost:not(:disabled):not([data-pending])[data-pressed],
+.btn--text:not(:disabled):not([data-pending])[data-pressed],
+.btn--danger:not(:disabled):not([data-pending])[data-pressed] {
+  background: var(--surface-high);
+}
+
+.btn--primary:not(:disabled):not([data-pending])[data-pressed],
+.btn--accent:not(:disabled):not([data-pending])[data-pressed],
+.btn--danger-solid:not(:disabled):not([data-pending])[data-pressed] {
+  opacity: 0.8;
+}
+
+.btn:disabled {
   opacity: 0.6;
   cursor: default;
 }
 
-.sa-spin {
+.spin {
   width: 16px;
   height: 16px;
   border-radius: 999px;
@@ -80,17 +107,17 @@
   border-top-color: transparent;
   opacity: 0.8;
   display: inline-block;
-  animation: sa-spin 0.8s linear infinite;
+  animation: spin 0.8s linear infinite;
 }
 
-@keyframes sa-spin {
+@keyframes spin {
   to {
     transform: rotate(360deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sa-spin {
+  .spin {
     animation: none;
   }
 }

@@ -1,4 +1,4 @@
-.sa-logo {
+.logo {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -7,7 +7,7 @@
   color: var(--ink);
 }
 
-.sa-logo i {
+.logo i {
   width: 28px;
   height: 28px;
   border-radius: var(--radius-s);
@@ -18,22 +18,22 @@
   gap: 3px;
 }
 
-.sa-logo i b {
+.logo i b {
   display: block;
   width: 4px;
   border-radius: 2px;
   background: var(--on-teal);
 }
 
-.sa-logo i b:nth-child(1) {
+.logo i b:nth-child(1) {
   height: 8px;
 }
 
-.sa-logo i b:nth-child(2) {
+.logo i b:nth-child(2) {
   height: 12px;
 }
 
-.sa-logo i b:nth-child(3) {
+.logo i b:nth-child(3) {
   height: 6px;
   background: var(--amber);
 }

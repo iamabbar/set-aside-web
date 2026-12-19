@@ -8,9 +8,7 @@ const ICON_SIZE_DEFAULT = 18;
 const ICON_STROKE_WIDTH = 2.4;
 
 export interface ButtonProps {
-  /** primary = main action (teal, once per view) · accent = money actions (amber) · ghost · text · danger (outline) · danger-solid (final delete only) */
   variant?: 'primary' | 'accent' | 'ghost' | 'text' | 'danger' | 'danger-solid';
-  /** lg 54px full width by default · md 44px · sm 38px */
   size?: 'lg' | 'md' | 'sm';
   icon?: IconName;
   loading?: boolean;
@@ -42,10 +40,10 @@ export function Button({
 }: ButtonProps): React.ReactElement {
   const isBlock = size === 'lg' && block !== false;
   const classes = [
-    'sa-btn',
-    `sa-btn--${variant}`,
-    `sa-btn--${size}`,
-    isBlock ? 'sa-btn--block' : null,
+    'btn',
+    `btn--${variant}`,
+    `btn--${size}`,
+    isBlock ? 'btn--block' : null,
     className ?? null,
   ]
     .filter((value): value is string => Boolean(value))
@@ -54,7 +52,7 @@ export function Button({
   const content = (
     <>
       {loading ? (
-        <span className="sa-spin" aria-hidden="true" />
+        <span className="spin" aria-hidden="true" />
       ) : icon ? (
         <Icon
           name={icon}

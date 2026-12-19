@@ -17,7 +17,6 @@ export interface IconButtonProps {
   id?: string;
 }
 
-/** A 44px square button with one icon and no text. Never the main action of a screen — use Button for that. */
 export function IconButton({
   icon,
   label,
@@ -30,8 +29,8 @@ export function IconButton({
   ...rest
 }: IconButtonProps): React.ReactElement {
   const classes = [
-    'sa-ib',
-    outlined ? 'sa-ib--outlined' : null,
+    'icon-button',
+    outlined ? 'icon-button--outlined' : null,
     className ?? null,
   ]
     .filter((value): value is string => Boolean(value))
