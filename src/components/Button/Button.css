@@ -1,0 +1,123 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-l);
+  font: 700 16px/1 var(--font-sans);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0 18px;
+  transition:
+    background-color 0.15s,
+    opacity 0.15s;
+}
+
+.btn--lg {
+  height: var(--control-l);
+}
+
+.btn--md {
+  height: var(--control-m);
+  border-radius: var(--radius-m);
+  font-size: 15px;
+}
+
+.btn--sm {
+  height: var(--control-s);
+  border-radius: var(--radius-m);
+  font-size: 14px;
+  padding: 0 14px;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--primary {
+  background: var(--teal);
+  color: var(--on-teal);
+}
+
+.btn--accent {
+  background: var(--amber);
+  color: var(--on-amber);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--edge);
+}
+
+.btn--text {
+  background: transparent;
+  color: var(--ink-2);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.btn--danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.btn--danger-solid {
+  background: var(--danger);
+  color: var(--on-danger);
+}
+
+.btn--ghost:not(:disabled):not([data-pending]):hover,
+.btn--text:not(:disabled):not([data-pending]):hover,
+.btn--danger:not(:disabled):not([data-pending]):hover {
+  background: var(--surface-raised);
+}
+
+.btn--primary:not(:disabled):not([data-pending]):hover,
+.btn--accent:not(:disabled):not([data-pending]):hover,
+.btn--danger-solid:not(:disabled):not([data-pending]):hover {
+  opacity: 0.9;
+}
+
+.btn--ghost:not(:disabled):not([data-pending])[data-pressed],
+.btn--text:not(:disabled):not([data-pending])[data-pressed],
+.btn--danger:not(:disabled):not([data-pending])[data-pressed] {
+  background: var(--surface-high);
+}
+
+.btn--primary:not(:disabled):not([data-pending])[data-pressed],
+.btn--accent:not(:disabled):not([data-pending])[data-pressed],
+.btn--danger-solid:not(:disabled):not([data-pending])[data-pressed] {
+  opacity: 0.8;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.spin {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  opacity: 0.8;
+  display: inline-block;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}
