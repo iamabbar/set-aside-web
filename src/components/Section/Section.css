@@ -1,0 +1,41 @@
+.sec {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sec__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 28px;
+}
+
+.sec__head h2 {
+  margin: 0;
+  font: 700 13px var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.sec__head a,
+.sec__action {
+  font: 600 14px var(--font-sans);
+  color: var(--teal);
+  text-decoration: none;
+}
+
+.sec__action {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}

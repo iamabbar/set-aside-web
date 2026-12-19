@@ -1,0 +1,22 @@
+.avatar {
+  width: var(--icon-tile);
+  height: var(--icon-tile);
+  border-radius: var(--radius-full);
+  background: var(--surface-high);
+  color: var(--ink);
+  font: 700 15px var(--font-sans);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.avatar--positive {
+  background: var(--positive-soft);
+  color: var(--positive);
+}
+
+.avatar--danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
