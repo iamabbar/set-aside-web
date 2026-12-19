@@ -1,0 +1,34 @@
+.bar {
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.bar--thin {
+  height: 4px;
+  margin-top: 4px;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--teal);
+}
+
+.bar--amber i {
+  background: var(--amber);
+}
+
+.bar--positive i {
+  background: var(--positive);
+}
+
+.bar--info i {
+  background: var(--info);
+}
+
+.bar--danger i {
+  background: var(--danger);
+}

@@ -1,0 +1,46 @@
+.note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: var(--radius-l);
+  font: 400 14px/1.5 var(--font-sans);
+  color: var(--ink);
+}
+
+.note svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.note--info {
+  background: var(--info-soft);
+}
+
+.note--info svg {
+  color: var(--info);
+}
+
+.note--amber {
+  background: var(--amber-soft);
+}
+
+.note--amber svg {
+  color: var(--amber);
+}
+
+.note--positive {
+  background: var(--positive-soft);
+}
+
+.note--positive svg {
+  color: var(--positive);
+}
+
+.note--danger {
+  background: var(--danger-soft);
+}
+
+.note--danger svg {
+  color: var(--danger);
+}
