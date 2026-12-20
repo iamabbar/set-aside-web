@@ -1,3 +1,4 @@
+import { AmountField } from '../components/AmountField/AmountField';
 import { Banner } from '../components/Banner/Banner';
 import { Button } from '../components/Button/Button';
 import { Chip } from '../components/Chip/Chip';
@@ -6,6 +7,8 @@ import { IconButton } from '../components/IconButton/IconButton';
 import { Logo } from '../components/Logo/Logo';
 import { Note } from '../components/Note/Note';
 import { ProgressBar } from '../components/ProgressBar/ProgressBar';
+import { TextArea } from '../components/TextArea/TextArea';
+import { TextField } from '../components/TextField/TextField';
 import './ComponentsPage.css';
 
 export function ComponentsPage(): React.ReactElement {
@@ -145,6 +148,61 @@ export function ComponentsPage(): React.ReactElement {
         </div>
         <div className="dev-row">
           <Banner tone="success">Your account is ready.</Banner>
+        </div>
+      </section>
+
+      <section className="dev-section">
+        <h2>TextField</h2>
+        <div className="dev-row">
+          <div className="dev-field-cell">
+            <TextField label="Email" placeholder="you@example.com" />
+          </div>
+          <div className="dev-field-cell">
+            <TextField label="Password" type="password" icon="lock" />
+          </div>
+          <div className="dev-field-cell">
+            <TextField label="Name" error="Use at least 3 characters" />
+          </div>
+          <div className="dev-field-cell">
+            <TextField label="Category" optional hint="Leave blank to skip" />
+          </div>
+          <div className="dev-field-cell">
+            <TextField label="Email" readOnlyValue="you@example.com" />
+          </div>
+          <div className="dev-field-cell">
+            <TextField
+              label="Disabled"
+              disabled
+              placeholder="Can't edit this"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="dev-section">
+        <h2>AmountField</h2>
+        <div className="dev-row">
+          <div className="dev-field-cell">
+            <AmountField />
+          </div>
+          <div className="dev-field-cell">
+            <AmountField
+              label="Starting balance"
+              error="Enter an amount over $0"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="dev-section">
+        <h2>TextArea</h2>
+        <div className="dev-row">
+          <div className="dev-field-cell">
+            <TextArea label="Note" placeholder="Add a note" />
+          </div>
+          <div className="dev-field-cell">
+            <TextArea label="Note" error="Keep it under 200 characters" />
+          </div>
         </div>
       </section>
     </div>
