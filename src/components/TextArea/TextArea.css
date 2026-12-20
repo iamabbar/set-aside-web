@@ -1,0 +1,29 @@
+.textarea {
+  width: 100%;
+  min-height: 88px;
+  border-radius: var(--radius-l);
+  background: var(--field);
+  border: 1px solid var(--edge);
+  padding: 14px 16px;
+  color: var(--ink);
+  font: 500 16px/1.5 var(--font-sans);
+  resize: vertical;
+  outline: none;
+}
+
+.textarea::placeholder {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+.textarea:focus {
+  border: 2px solid var(--teal);
+  padding: 13px 15px;
+  box-shadow: var(--shadow-focus);
+}
+
+.textarea--bad,
+.textarea--bad:focus {
+  border: 2px solid var(--danger);
+  padding: 13px 15px;
+}
