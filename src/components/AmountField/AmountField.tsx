@@ -1,4 +1,3 @@
-import type { ComponentProps, InputHTMLAttributes } from 'react';
 import {
   FieldError,
   Input,
@@ -11,16 +10,18 @@ import './AmountField.css';
 
 const DECIMAL_PLACES = 2;
 
-export interface AmountFieldProps extends Omit<
-  InputHTMLAttributes<HTMLInputElement>,
-  'value' | 'onChange'
-> {
+export interface AmountFieldProps {
   label?: string;
   error?: string;
   hint?: string;
   currency?: string;
   value?: number;
   onChange?: (value: number) => void;
+  disabled?: boolean;
+  className?: string;
+  id?: string;
+  name?: string;
+  autoFocus?: boolean;
 }
 
 export function AmountField({
@@ -30,9 +31,11 @@ export function AmountField({
   currency = '$',
   value,
   onChange,
-  disabled,
+  disabled = false,
   className,
-  ...rest
+  id,
+  name,
+  autoFocus = false,
 }: AmountFieldProps): React.ReactElement {
   const fieldClasses = ['amount', className ?? null]
     .filter((v): v is string => Boolean(v))
@@ -41,26 +44,33 @@ export function AmountField({
     .filter((v): v is string => Boolean(v))
     .join(' ');
 
-  const fieldProps = {
-    value,
-    onChange,
-    isDisabled: disabled,
-    isInvalid: Boolean(error),
-    formatOptions: {
-      minimumFractionDigits: DECIMAL_PLACES,
-      maximumFractionDigits: DECIMAL_PLACES,
-    },
-    className: fieldClasses,
-  } as ComponentProps<typeof NumberField>;
+  const fieldOptionalProps = {
+    ...(id !== undefined ? { id } : {}),
+    ...(value !== undefined ? { value } : {}),
+  };
 
   return (
-    <NumberField {...fieldProps}>
+    <NumberField
+      {...fieldOptionalProps}
+      onChange={(next) => onChange?.(next)}
+      isDisabled={disabled}
+      isInvalid={Boolean(error)}
+      formatOptions={{
+        minimumFractionDigits: DECIMAL_PLACES,
+        maximumFractionDigits: DECIMAL_PLACES,
+      }}
+      className={fieldClasses}
+    >
       <Label className="field__label">{label || 'Amount'}</Label>
       <div className={boxClasses}>
         <span className="amount__cur" aria-hidden="true">
           {currency}
         </span>
-        <Input placeholder="0.00" {...(rest as ComponentProps<typeof Input>)} />
+        <Input
+          placeholder="0.00"
+          autoFocus={autoFocus}
+          {...(name !== undefined ? { name } : {})}
+        />
       </div>
       {error ? (
         <FieldError className="msg">{error}</FieldError>

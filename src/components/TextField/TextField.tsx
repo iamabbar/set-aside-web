@@ -1,4 +1,3 @@
-import type { ComponentProps, InputHTMLAttributes } from 'react';
 import {
   FieldError,
   Input,
@@ -12,10 +11,7 @@ import './TextField.css';
 const ICON_SIZE = 18;
 const LOCK_ICON_SIZE = 16;
 
-export interface TextFieldProps extends Omit<
-  InputHTMLAttributes<HTMLInputElement>,
-  'size' | 'prefix' | 'value' | 'onChange'
-> {
+export interface TextFieldProps {
   label?: string;
   hint?: string;
   error?: string;
@@ -27,6 +23,26 @@ export interface TextFieldProps extends Omit<
   size?: 'lg' | 'md';
   value?: string;
   onChange?: (value: string) => void;
+  disabled?: boolean;
+  required?: boolean;
+  className?: string;
+  id?: string;
+  type?: string;
+  name?: string;
+  placeholder?: string;
+  autoComplete?: string;
+  autoCapitalize?: string;
+  inputMode?:
+    | 'text'
+    | 'decimal'
+    | 'numeric'
+    | 'tel'
+    | 'search'
+    | 'email'
+    | 'url'
+    | 'none';
+  maxLength?: number;
+  autoFocus?: boolean;
 }
 
 export function TextField({
@@ -41,10 +57,18 @@ export function TextField({
   size = 'lg',
   value,
   onChange,
-  disabled,
-  required,
+  disabled = false,
+  required = false,
   className,
-  ...rest
+  id,
+  type,
+  name,
+  placeholder,
+  autoComplete,
+  autoCapitalize,
+  inputMode,
+  maxLength,
+  autoFocus = false,
 }: TextFieldProps): React.ReactElement {
   const fieldClasses = ['field', className ?? null]
     .filter((v): v is string => Boolean(v))
@@ -71,17 +95,29 @@ export function TextField({
     .filter((v): v is string => Boolean(v))
     .join(' ');
 
-  const fieldProps = {
-    value,
-    onChange,
-    isDisabled: disabled,
-    isRequired: required,
-    isInvalid: Boolean(error),
-    className: fieldClasses,
-  } as ComponentProps<typeof AriaTextField>;
+  const fieldOptionalProps = {
+    ...(id !== undefined ? { id } : {}),
+    ...(value !== undefined ? { value } : {}),
+  };
+  const inputOptionalProps = {
+    ...(type !== undefined ? { type } : {}),
+    ...(name !== undefined ? { name } : {}),
+    ...(placeholder !== undefined ? { placeholder } : {}),
+    ...(autoComplete !== undefined ? { autoComplete } : {}),
+    ...(autoCapitalize !== undefined ? { autoCapitalize } : {}),
+    ...(inputMode !== undefined ? { inputMode } : {}),
+    ...(maxLength !== undefined ? { maxLength } : {}),
+  };
 
   return (
-    <AriaTextField {...fieldProps}>
+    <AriaTextField
+      {...fieldOptionalProps}
+      onChange={(next) => onChange?.(next)}
+      isDisabled={disabled}
+      isRequired={required}
+      isInvalid={Boolean(error)}
+      className={fieldClasses}
+    >
       {label ? (
         <Label className="field__label">
           {label}
@@ -95,7 +131,7 @@ export function TextField({
             {prefix}
           </span>
         ) : null}
-        <Input {...(rest as ComponentProps<typeof Input>)} />
+        <Input {...inputOptionalProps} autoFocus={autoFocus} />
         {action ? (
           <button
             type="button"

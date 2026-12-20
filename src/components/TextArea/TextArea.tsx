@@ -1,4 +1,3 @@
-import type { ComponentProps, TextareaHTMLAttributes } from 'react';
 import {
   FieldError,
   Label,
@@ -9,16 +8,21 @@ import {
 import '../TextField/TextField.css';
 import './TextArea.css';
 
-export interface TextAreaProps extends Omit<
-  TextareaHTMLAttributes<HTMLTextAreaElement>,
-  'value' | 'onChange'
-> {
+export interface TextAreaProps {
   label?: string;
   hint?: string;
   error?: string;
   optional?: boolean;
   value?: string;
   onChange?: (value: string) => void;
+  disabled?: boolean;
+  required?: boolean;
+  className?: string;
+  id?: string;
+  name?: string;
+  placeholder?: string;
+  maxLength?: number;
+  autoFocus?: boolean;
 }
 
 export function TextArea({
@@ -28,10 +32,14 @@ export function TextArea({
   optional = false,
   value,
   onChange,
-  disabled,
-  required,
+  disabled = false,
+  required = false,
   className,
-  ...rest
+  id,
+  name,
+  placeholder,
+  maxLength,
+  autoFocus = false,
 }: TextAreaProps): React.ReactElement {
   const fieldClasses = ['field', className ?? null]
     .filter((v): v is string => Boolean(v))
@@ -40,17 +48,25 @@ export function TextArea({
     .filter((v): v is string => Boolean(v))
     .join(' ');
 
-  const fieldProps = {
-    value,
-    onChange,
-    isDisabled: disabled,
-    isRequired: required,
-    isInvalid: Boolean(error),
-    className: fieldClasses,
-  } as ComponentProps<typeof AriaTextField>;
+  const fieldOptionalProps = {
+    ...(id !== undefined ? { id } : {}),
+    ...(value !== undefined ? { value } : {}),
+  };
+  const textareaOptionalProps = {
+    ...(name !== undefined ? { name } : {}),
+    ...(placeholder !== undefined ? { placeholder } : {}),
+    ...(maxLength !== undefined ? { maxLength } : {}),
+  };
 
   return (
-    <AriaTextField {...fieldProps}>
+    <AriaTextField
+      {...fieldOptionalProps}
+      onChange={(next) => onChange?.(next)}
+      isDisabled={disabled}
+      isRequired={required}
+      isInvalid={Boolean(error)}
+      className={fieldClasses}
+    >
       {label ? (
         <Label className="field__label">
           {label}
@@ -60,7 +76,8 @@ export function TextArea({
       <AriaTextArea
         className={textareaClasses}
         rows={3}
-        {...(rest as ComponentProps<typeof AriaTextArea>)}
+        autoFocus={autoFocus}
+        {...textareaOptionalProps}
       />
       {error ? (
         <FieldError className="msg">{error}</FieldError>
