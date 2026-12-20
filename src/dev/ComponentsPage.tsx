@@ -1,14 +1,32 @@
+import { useState } from 'react';
 import { Banner } from '../components/Banner/Banner';
 import { Button } from '../components/Button/Button';
+import { ChoiceChips } from '../components/ChoiceChips/ChoiceChips';
 import { Chip } from '../components/Chip/Chip';
+import { FilterChip } from '../components/FilterChip/FilterChip';
 import { Icon, ICON_NAMES } from '../components/Icon/Icon';
 import { IconButton } from '../components/IconButton/IconButton';
 import { Logo } from '../components/Logo/Logo';
 import { Note } from '../components/Note/Note';
+import { PaydayPicker } from '../components/PaydayPicker/PaydayPicker';
 import { ProgressBar } from '../components/ProgressBar/ProgressBar';
+import { Segmented } from '../components/Segmented/Segmented';
 import './ComponentsPage.css';
 
 export function ComponentsPage(): React.ReactElement {
+  const [segmentedValue, setSegmentedValue] = useState('expense');
+  const [choiceChipsValue, setChoiceChipsValue] = useState(['groceries']);
+  const [paydayValue, setPaydayValue] = useState(30);
+  const [filterChipActive, setFilterChipActive] = useState(true);
+
+  const toggleChoiceChip = (id: string): void => {
+    setChoiceChipsValue((current) =>
+      current.includes(id)
+        ? current.filter((value) => value !== id)
+        : [...current, id],
+    );
+  };
+
   return (
     <div className="dev-page">
       <section className="dev-section">
@@ -145,6 +163,61 @@ export function ComponentsPage(): React.ReactElement {
         </div>
         <div className="dev-row">
           <Banner tone="success">Your account is ready.</Banner>
+        </div>
+      </section>
+
+      <section className="dev-section">
+        <h2>Segmented</h2>
+        <div className="dev-row">
+          <div className="dev-field-cell">
+            <Segmented
+              label="Type"
+              options={[
+                { value: 'expense', label: 'Expense' },
+                { value: 'income', label: 'Income' },
+              ]}
+              value={segmentedValue}
+              onChange={setSegmentedValue}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="dev-section">
+        <h2>ChoiceChips</h2>
+        <div className="dev-row">
+          <ChoiceChips
+            label="Category"
+            multiple
+            options={['groceries', 'rent', 'transport', 'fun']}
+            value={choiceChipsValue}
+            onChange={toggleChoiceChip}
+            onAdd={() => {}}
+          />
+        </div>
+      </section>
+
+      <section className="dev-section">
+        <h2>PaydayPicker</h2>
+        <div className="dev-row">
+          <PaydayPicker value={paydayValue} onChange={setPaydayValue} />
+        </div>
+      </section>
+
+      <section className="dev-section">
+        <h2>FilterChip</h2>
+        <div className="dev-row">
+          <FilterChip
+            active={filterChipActive}
+            onClick={() => setFilterChipActive((current) => !current)}
+          >
+            This month
+          </FilterChip>
+          <FilterChip icon="calendar" caret>
+            Date range
+          </FilterChip>
+          <FilterChip onRemove={() => {}}>Groceries</FilterChip>
+          <FilterChip disabled>Disabled</FilterChip>
         </div>
       </section>
     </div>
