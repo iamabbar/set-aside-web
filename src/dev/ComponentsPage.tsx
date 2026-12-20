@@ -1,11 +1,15 @@
+import { Avatar } from '../components/Avatar/Avatar';
 import { Banner } from '../components/Banner/Banner';
 import { Button } from '../components/Button/Button';
 import { Chip } from '../components/Chip/Chip';
 import { Icon, ICON_NAMES } from '../components/Icon/Icon';
 import { IconButton } from '../components/IconButton/IconButton';
+import { IconTile } from '../components/IconTile/IconTile';
+import { ListRow } from '../components/ListRow/ListRow';
 import { Logo } from '../components/Logo/Logo';
 import { Note } from '../components/Note/Note';
 import { ProgressBar } from '../components/ProgressBar/ProgressBar';
+import { Section } from '../components/Section/Section';
 import './ComponentsPage.css';
 
 export function ComponentsPage(): React.ReactElement {
@@ -145,6 +149,61 @@ export function ComponentsPage(): React.ReactElement {
         </div>
         <div className="dev-row">
           <Banner tone="success">Your account is ready.</Banner>
+        </div>
+      </section>
+
+      <section className="dev-section">
+        <h2>IconTile</h2>
+        <div className="dev-row">
+          <IconTile icon="bill" />
+          <IconTile icon="debt" tone="amber" />
+          <IconTile icon="income" tone="positive" />
+          <IconTile icon="warn" tone="danger" />
+        </div>
+      </section>
+
+      <section className="dev-section">
+        <h2>Avatar</h2>
+        <div className="dev-row">
+          <Avatar name="Omar" label="Omar" />
+          <Avatar name="Sara" tone="positive" label="Sara" />
+          <Avatar name="Jad" tone="danger" label="Jad" />
+        </div>
+      </section>
+
+      <section className="dev-section">
+        <h2>Section + ListRow</h2>
+        <div className="dev-row">
+          <div className="dev-section-cell">
+            <Section
+              title="Bills coming up"
+              action={{ label: 'See all', href: '/dev/components' }}
+            >
+              <ListRow
+                title="Rent"
+                subtitle="Due in 5 days"
+                icon="bill"
+                amount={-120000}
+                href="/dev/components"
+              />
+              <ListRow
+                title="Groceries"
+                subtitle="Set aside $175 on each of your next 2 paydays"
+                icon="cart"
+                iconTone="amber"
+                progress={{ value: 1, max: 2, tone: 'amber' }}
+                amount={-17500}
+                selected
+              />
+              <ListRow
+                title="Salary"
+                subtitle="Today"
+                icon="income"
+                iconTone="positive"
+                amount={320000}
+              />
+            </Section>
+          </div>
         </div>
       </section>
     </div>

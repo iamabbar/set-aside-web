@@ -1,0 +1,31 @@
+.tile {
+  width: var(--icon-tile);
+  height: var(--icon-tile);
+  border-radius: var(--radius-m);
+  background: var(--surface-high);
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.tile--teal {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.tile--amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.tile--positive {
+  background: var(--positive-soft);
+  color: var(--positive);
+}
+
+.tile--danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
